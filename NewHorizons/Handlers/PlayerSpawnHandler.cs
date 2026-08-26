@@ -188,9 +188,7 @@ namespace NewHorizons.Handlers
             {
                 yield return new WaitForEndOfFrame();
 
-                var playerSpawner = GameObject.FindObjectOfType<PlayerSpawner>();
-                NHLogger.LogVerbose("Debug warping into ship");
-                playerSpawner.DebugWarp(playerSpawner.GetSpawnPoint(SpawnLocation.Ship));
+                DebugWarpIntoShip();
 
                 yield return new WaitForEndOfFrame();
 
@@ -264,6 +262,13 @@ namespace NewHorizons.Handlers
                 vector += CalculateMatchVelocity(bodyToMatch, aoPrimary, true);
             }
             return vector;
+        }
+
+        public static void DebugWarpIntoShip()
+        {
+            var playerSpawner = GetPlayerSpawner();
+            NHLogger.LogVerbose("Debug warping into ship");
+            playerSpawner.DebugWarp(playerSpawner.GetSpawnPoint(SpawnLocation.Ship));
         }
 
         public static bool UsingCustomPlayerSpawn() => SpawnPointBuilder.PlayerSpawn != null;
