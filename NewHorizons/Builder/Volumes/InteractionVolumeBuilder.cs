@@ -15,7 +15,7 @@ namespace NewHorizons.Builder.Volumes
         public static InteractReceiver MakeReceiver(GameObject planetGO, Sector sector, BaseInteractionVolumeInfo info, IModBehaviour mod)
         {
             // Interaction volumes must use colliders because the first-person interaction system uses raycasting
-            if (info.shape != null && info.shape?.useShape == false)
+            if (info.shape != null && info.shape?.useShape == true)
             {
                 NHLogger.LogError($"Interaction volumes only support colliders. Affects planet [{planetGO.name}]. Set useShape to false.");
             }
