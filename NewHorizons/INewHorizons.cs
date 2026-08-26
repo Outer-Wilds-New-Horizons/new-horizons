@@ -18,6 +18,9 @@ namespace NewHorizons
 
         [Obsolete("SpawnObject(GameObject planet, Sector sector, string propToCopyPath, Vector3 position, Vector3 eulerAngles, float scale, bool alignRadial) is deprecated, please use SpawnObject(IModBehaviour mod, GameObject planet, Sector sector, string propToCopyPath, Vector3 position, Vector3 eulerAngles, float scale, bool alignRadial) instead")]
         GameObject SpawnObject(GameObject planet, Sector sector, string propToCopyPath, Vector3 position, Vector3 eulerAngles, float scale, bool alignWithNormal);
+
+        [Obsolete("CreateNomaiText(string xml, string textInfo, GameObject planetGO) is deprecated, please use CreateTranslatorText(string xml, string textInfo, GameObject planetGO, IModBehaviour mod) instead")]
+        GameObject CreateNomaiText(string xml, string textInfo, GameObject planetGO);
         #endregion
 
         /// <summary>
@@ -193,8 +196,9 @@ namespace NewHorizons
         /// <param name="xml">The contents of the translator text file as a string</param>
         /// <param name="textInfo">The json translator text info as a string. See the documentation/schema for what this can contain.</param>
         /// <param name="planetGO">The root planet rigidbody that this text is attached to. Any paths in the translatorTextInfo are relative to this body.</param>
+        /// <param name="mod"></param>
         /// <returns></returns>
-        GameObject CreateNomaiText(string xml, string textInfo, GameObject planetGO);
+        GameObject CreateTranslatorText(string xml, string textInfo, GameObject planetGO, IModBehaviour mod);
 
         /// <summary>
         /// Directly add ship logs from XML. Call this method right before ShipLogManager awake.

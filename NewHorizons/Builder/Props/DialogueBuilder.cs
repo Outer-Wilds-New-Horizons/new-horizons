@@ -584,7 +584,7 @@ namespace NewHorizons.Builder.Props
             }
         }
 
-        public static void HandleUnityCreatedDialogue(CharacterDialogueTree dialogue)
+        public static void HandleUnityCreatedDialogue(CharacterDialogueTree dialogue, IModBehaviour mod)
         {
             var asset = dialogue._xmlCharacterDialogueAsset;
             if (asset == null) return;

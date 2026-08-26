@@ -78,6 +78,9 @@ namespace NewHorizons
             return SpawnObject(null, planet, sector, propToCopyPath, position, eulerAngles, scale, alignRadial);
         }
 
+        [Obsolete("CreateNomaiText(string xml, string textInfo, GameObject planetGO) is deprecated, please use CreateTranslatorText(string xml, string textInfo, GameObject planetGO, IModBehaviour mod) instead")]
+        public GameObject CreateNomaiText(string xml, string textInfo, GameObject planetGO) => CreateTranslatorText(xml, textInfo, planetGO, null);
+
         public void LoadConfigs(IModBehaviour mod)
         {
             Main.Instance.LoadConfigs(mod);
@@ -311,10 +314,10 @@ namespace NewHorizons
             return DialogueBuilder.Make(planetGO, null, info, xml, textAssetID);
         }
 
-        public GameObject CreateNomaiText(string xml, string textInfo, GameObject planetGO)
+        public GameObject CreateTranslatorText(string xml, string textInfo, GameObject planetGO, IModBehaviour mod)
         {
             var info = JsonConvert.DeserializeObject<TranslatorTextInfo>(textInfo);
-            return TranslatorTextBuilder.Make(planetGO, null, info, null, xml);
+            return TranslatorTextBuilder.Make(planetGO, null, info, mod != null ? new NewHorizonsBody(null, mod, null) : null, xml);
         }
 
         public void AddShipLogXML(IModBehaviour mod, XElement xml, string planetName, string imageFolder, Dictionary<string, Vector2> entryPositions, Dictionary<string, (Color colour, Color highlight)> curiousityColours)

@@ -1,3 +1,4 @@
+using NewHorizons.Builder.Props.TranslatorText;
 using NewHorizons.External.Modules.Props;
 using NewHorizons.External.Modules.TranslatorText;
 using NewHorizons.Handlers;
@@ -230,7 +231,7 @@ namespace NewHorizons.Builder.Props
                         nomaiWallTextObj.SetActive(true);
                         conversationInfoToCorrespondingSpawnedGameObject[info] = nomaiWallTextObj;
                         
-                        return nomaiWallTextObj;
+                        return TranslatorTextBuilder.ProcessTranslatorText(nomaiWallTextObj, info.xmlFile, mod);
                     }
                 case NomaiTextType.Scroll:
                     {
@@ -319,7 +320,7 @@ namespace NewHorizons.Builder.Props
                         );
                         conversationInfoToCorrespondingSpawnedGameObject[info] = customScroll;
                         
-                        return customScroll;
+                        return TranslatorTextBuilder.ProcessTranslatorText(customScroll, info.xmlFile, mod);
                     }
                 case NomaiTextType.Computer:
                     {
@@ -364,7 +365,7 @@ namespace NewHorizons.Builder.Props
                         computer._dictNomaiTextData = MakeNomaiTextDict(xmlPath);
                         computer._nomaiTextAsset = new TextAsset(xmlPath);
                         computer._nomaiTextAsset.name = Path.GetFileNameWithoutExtension(info.xmlFile);
-                        AddTranslation(xmlPath);
+                        TranslatorTextBuilder.AddTranslation(xmlPath);
 
                         // Make sure the computer model is loaded
                         StreamingHandler.SetUpStreaming(computerObject, sector);
@@ -372,7 +373,7 @@ namespace NewHorizons.Builder.Props
                         computerObject.SetActive(true);
                         conversationInfoToCorrespondingSpawnedGameObject[info] = computerObject;
                         
-                        return computerObject;
+                        return TranslatorTextBuilder.ProcessTranslatorText(computerObject, info.xmlFile, mod);
                     }
                 case NomaiTextType.PreCrashComputer:
                     {
@@ -390,7 +391,7 @@ namespace NewHorizons.Builder.Props
                         computer._dictNomaiTextData = MakeNomaiTextDict(xmlPath);
                         computer._nomaiTextAsset = new TextAsset(xmlPath);
                         computer._nomaiTextAsset.name = Path.GetFileNameWithoutExtension(info.xmlFile);
-                        AddTranslation(xmlPath);
+                        TranslatorTextBuilder.AddTranslation(xmlPath);
 
                         // Make fifth ring work
                         var fifthRingObject = computerObject.FindChild("Props_NOM_Vessel_Computer 1/Props_NOM_Vessel_Computer_Effects (4)");
@@ -415,7 +416,7 @@ namespace NewHorizons.Builder.Props
 
                         conversationInfoToCorrespondingSpawnedGameObject[info] = computerObject;
                         
-                        return computerObject;
+                        return TranslatorTextBuilder.ProcessTranslatorText(computerObject, info.xmlFile, mod);
                     }
                 case NomaiTextType.CairnBrittleHollow:
                 case NomaiTextType.CairnTimberHearth:
@@ -481,13 +482,13 @@ namespace NewHorizons.Builder.Props
                         nomaiWallText._dictNomaiTextData = MakeNomaiTextDict(xmlPath);
                         nomaiWallText._nomaiTextAsset = new TextAsset(xmlPath);
                         nomaiWallText._nomaiTextAsset.name = Path.GetFileNameWithoutExtension(info.xmlFile);
-                        AddTranslation(xmlPath);
+                        TranslatorTextBuilder.AddTranslation(xmlPath);
 
                         // Make sure the computer model is loaded
                         StreamingHandler.SetUpStreaming(cairnObject, sector);
                         conversationInfoToCorrespondingSpawnedGameObject[info] = cairnObject;
 
-                        return cairnObject;
+                        return TranslatorTextBuilder.ProcessTranslatorText(cairnObject, info.xmlFile, mod);
                     }
                 case NomaiTextType.PreCrashRecorder:
                 case NomaiTextType.Recorder:
@@ -509,13 +510,13 @@ namespace NewHorizons.Builder.Props
                         nomaiText._dictNomaiTextData = MakeNomaiTextDict(xmlPath);
                         nomaiText._nomaiTextAsset = new TextAsset(xmlPath);
                         nomaiText._nomaiTextAsset.name = Path.GetFileNameWithoutExtension(info.xmlFile);
-                        AddTranslation(xmlPath);
+                        TranslatorTextBuilder.AddTranslation(xmlPath);
 
                         recorderObject.SetActive(true);
 
                         recorderObject.transform.Find("InteractSphere").gameObject.GetComponent<SphereShape>().enabled = true;
                         conversationInfoToCorrespondingSpawnedGameObject[info] = recorderObject;
-                        return recorderObject;
+                        return TranslatorTextBuilder.ProcessTranslatorText(recorderObject, info.xmlFile, mod);
                     }
                 case NomaiTextType.Trailmarker:
                     {
@@ -575,13 +576,13 @@ namespace NewHorizons.Builder.Props
                         nomaiWallText._dictNomaiTextData = MakeNomaiTextDict(xmlPath);
                         nomaiWallText._nomaiTextAsset = new TextAsset(xmlPath);
                         nomaiWallText._nomaiTextAsset.name = Path.GetFileNameWithoutExtension(info.xmlFile);
-                        AddTranslation(xmlPath);
+                        TranslatorTextBuilder.AddTranslation(xmlPath);
 
                         // Make sure the model is loaded
                         StreamingHandler.SetUpStreaming(trailmarkerObject, sector);
                         conversationInfoToCorrespondingSpawnedGameObject[info] = trailmarkerObject;
 
-                        return trailmarkerObject;
+                        return TranslatorTextBuilder.ProcessTranslatorText(trailmarkerObject, info.xmlFile, mod);
                     }
                 default:
                     NHLogger.LogError($"Unsupported NomaiText type {info.type}");
@@ -612,7 +613,7 @@ namespace NewHorizons.Builder.Props
             text.name = Path.GetFileNameWithoutExtension(info.xmlFile);
 
             BuildArcs(xmlPath, nomaiWallText, nomaiWallTextObj, info);
-            AddTranslation(xmlPath);
+            TranslatorTextBuilder.AddTranslation(xmlPath);
             nomaiWallText._nomaiTextAsset = text;
 
             nomaiWallText.SetTextAsset(text);
@@ -778,22 +779,6 @@ namespace NewHorizons.Builder.Props
                 dict.Add(textEntryID, value);
             }
             return dict;
-        }
-
-        private static void AddTranslation(string xmlPath)
-        {
-            XmlDocument xmlDocument = new XmlDocument();
-            xmlDocument.LoadXml(xmlPath);
-
-            XmlNode xmlNode = xmlDocument.SelectSingleNode("NomaiObject");
-            XmlNodeList xmlNodeList = xmlNode.SelectNodes("TextBlock");
-
-            foreach (object obj in xmlNodeList)
-            {
-                XmlNode xmlNode2 = (XmlNode)obj;
-                var text = xmlNode2.SelectSingleNode("Text").InnerText;
-                TranslationHandler.AddDialogue(text);
-            }
         }
     }
 }
