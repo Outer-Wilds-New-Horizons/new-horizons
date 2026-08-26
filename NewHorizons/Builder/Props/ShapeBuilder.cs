@@ -1,4 +1,4 @@
-using NewHorizons.Components;
+using NewHorizons.Components.Shapes;
 using NewHorizons.External.Modules.Props;
 using System;
 using System.Collections.Generic;
