@@ -305,5 +305,21 @@ namespace NewHorizons
         /// </summary>
         /// <returns>The found GameObject or null if it doesn't exist</returns>
         GameObject SearchUtilitiesFind(string path);
+
+        /// <summary>
+        /// Wraps the AssetBundleUtilities.ReplaceShaders method, for use without needing to reference the DLL.
+        /// Replaces shaders on materials used by the given prefab, including Renderers, TessellatedRenderers,
+        /// EffectRulesets, and FluidDetector splash prefabs.
+        /// </summary>
+        /// <param name="prefab">The root GameObject whose materials should have their shaders replaced.</param>
+        void AssetBundleUtilitiesReplaceShaders(GameObject prefab);
+
+        /// <summary>
+        /// Wraps the AssetBundleUtilities.ReplaceShaders method, for use without needing to reference the DLL.
+        /// Replaces the shader on the given material with the matching shader loaded by the game while preserving
+        /// its render queue and RenderType override when necessary.
+        /// </summary>
+        /// <param name="material">The material whose shader should be replaced.</param>
+        void AssetBundleUtilitiesReplaceShaders(Material material);
     }
 }

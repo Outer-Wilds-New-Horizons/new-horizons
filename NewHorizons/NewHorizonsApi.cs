@@ -13,6 +13,7 @@ using NewHorizons.External.Modules.TranslatorText;
 using NewHorizons.External.SerializableData;
 using NewHorizons.Handlers;
 using NewHorizons.Utility;
+using NewHorizons.Utility.Files;
 using NewHorizons.Utility.OWML;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -414,5 +415,8 @@ namespace NewHorizons
         public bool IsWarpingBackToEye() => Main.Instance.IsWarpingBackToEye;
 
         public GameObject SearchUtilitiesFind(string path) => SearchUtilities.Find(path);
+
+        public void AssetBundleUtilitiesReplaceShaders(GameObject prefab) => AssetBundleUtilities.ReplaceShaders(prefab);
+        public void AssetBundleUtilitiesReplaceShaders(Material material) => AssetBundleUtilities.ReplaceShader(material);
     }
 }
