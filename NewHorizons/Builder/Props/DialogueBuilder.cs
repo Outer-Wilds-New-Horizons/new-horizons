@@ -1,3 +1,4 @@
+using NewHorizons.Builder.Volumes;
 using NewHorizons.Components.Props;
 using NewHorizons.External.Modules.Props.Dialogue;
 using NewHorizons.Handlers;
@@ -246,11 +247,38 @@ namespace NewHorizons.Builder.Props
 
         private static RemoteDialogueTrigger MakeRemoteDialogueTrigger(GameObject planetGO, Sector sector, DialogueInfo info, CharacterDialogueTree dialogue)
         {
-            var conversationTrigger = GeneralPropBuilder.MakeNew("ConversationTrigger", planetGO, ref sector, info.remoteTrigger, defaultPosition: info.position, defaultParentPath: info.pathToAnimController);
+            if (info.remoteTrigger.shape != null)
+            {
+                if (info.remoteTrigger.shape?.useShape == true)
+                {
+                    NHLogger.LogError($"Dialogue remote trigger volumes only support colliders. Affects planet [{planetGO.name}]. Set useShape to false.");
+                }
+                if (info.remoteTrigger.shape?.hasCollision == true)
+                {
+                    NHLogger.LogError($"Dialogue remote trigger volumes only support triggers. Affects planet [{planetGO.name}]. Set hasCollision to false.");
+                }
+            }
 
-            var remoteDialogueTrigger = conversationTrigger.AddComponent<RemoteDialogueTrigger>();
-            var sphereCollider = conversationTrigger.AddComponent<SphereCollider>();
-            conversationTrigger.AddComponent<OWCollider>();
+            // If the remote trigger has no size of its own, inherit the dialogue shape
+            if (info.remoteTrigger.radius == 0f && info.remoteTrigger.shape == null)
+            {
+                info.remoteTrigger.radius = info.radius;
+                info.remoteTrigger.shape = info.shape;
+            }
+
+            // If info.remoteTrigger.shape was null, it will still default to using a sphere with info.radius, just make sure it does so with a collider
+            info.remoteTrigger.shape ??= new();
+            info.remoteTrigger.shape.useShape = false;
+            // Must be trigger
+            info.remoteTrigger.shape.hasCollision = false;
+
+            info.remoteTrigger.position ??= info.position;
+            info.remoteTrigger.rotation ??= info.rotation;
+            info.remoteTrigger.parentPath ??= info.pathToAnimController;
+
+            var remoteDialogueTrigger = VolumeBuilder.Make<RemoteDialogueTrigger>(planetGO, ref sector, info.remoteTrigger, "ConversationTrigger");
+            var conversationTrigger = remoteDialogueTrigger.gameObject;
+            conversationTrigger.layer = Layer.AdvancedEffectVolume;
 
             remoteDialogueTrigger._listDialogues = new RemoteDialogueTrigger.RemoteDialogueCondition[]
             {
@@ -268,8 +296,6 @@ namespace NewHorizons.Builder.Props
             remoteDialogueTrigger._activatedDialogues = new bool[1];
             remoteDialogueTrigger._deactivateTriggerPostConversation = true;
 
-            sphereCollider.radius = info.remoteTrigger.radius == 0 ? info.radius : info.remoteTrigger.radius;
-
             conversationTrigger.SetActive(true);
 
             return remoteDialogueTrigger;
@@ -277,26 +303,24 @@ namespace NewHorizons.Builder.Props
 
         private static CharacterDialogueTree MakeConversationZone(GameObject planetGO, Sector sector, DialogueInfo info, IModBehaviour mod, string xml, string dialogueName)
         {
-            var conversationZone = GeneralPropBuilder.MakeNew("ConversationZone", planetGO, ref sector, info, defaultParentPath: info.pathToAnimController);
+            info.parentPath ??= info.pathToAnimController;
 
-            conversationZone.layer = Layer.Interactible;
+            var interact = InteractionVolumeBuilder.MakeReceiver(planetGO, sector, info, mod, defaultName: "ConversationZone");
+            var conversationZone = interact.gameObject;
 
-            var sphere = conversationZone.AddComponent<SphereCollider>();
-            sphere.radius = info.radius;
-            sphere.isTrigger = true;
-
-            var owCollider = conversationZone.AddComponent<OWCollider>();
-            var interact = conversationZone.AddComponent<InteractReceiver>();
-
-            interact._interactRange = info.range;
+            var collider = conversationZone.GetComponent<Collider>();
+            var owCollider = conversationZone.GetComponent<OWCollider>();
 
             // If a dialogue is on the ship, make sure its usable
             // Assumes these are inside the ship and not outside, not sure if thats an issue
             interact._usableInShip = info.usableInShip ?? planetGO.name == "Ship_Body";
 
-            if (info.radius <= 0)
+            // remote-only dialogue is radius at 0
+            var disableInteraction = info.shape == null && info.radius <= 0f;
+
+            if (disableInteraction)
             {
-                sphere.enabled = false;
+                collider.enabled = false;
                 owCollider.enabled = false;
                 interact.enabled = false;
             }

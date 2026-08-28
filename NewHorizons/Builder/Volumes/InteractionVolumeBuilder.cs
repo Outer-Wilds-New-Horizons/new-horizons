@@ -1,3 +1,4 @@
+using NewHorizons.Builder.Props;
 using NewHorizons.Components.Volumes;
 using NewHorizons.External.Modules.Volumes.VolumeInfos;
 using NewHorizons.Handlers;
@@ -12,7 +13,7 @@ namespace NewHorizons.Builder.Volumes
 {
     public static class InteractionVolumeBuilder
     {
-        public static InteractReceiver MakeReceiver(GameObject planetGO, Sector sector, BaseInteractionVolumeInfo info, IModBehaviour mod)
+        public static InteractReceiver MakeReceiver(GameObject planetGO, Sector sector, BaseInteractionVolumeInfo info, IModBehaviour mod, string defaultName = null)
         {
             // Interaction volumes must use colliders because the first-person interaction system uses raycasting
             if (info.shape != null && info.shape?.useShape == true)
@@ -24,8 +25,13 @@ namespace NewHorizons.Builder.Volumes
             info.shape ??= new();
             info.shape.useShape = false;
 
-            var receiver = VolumeBuilder.Make<InteractReceiver>(planetGO, ref sector, info);
-            receiver.gameObject.layer = Layer.Interactible;
+            var receiver = VolumeBuilder.MakeNewShapeOrCollider<InteractReceiver>(
+                planetGO,
+                ref sector,
+                info,
+                Layer.Interactible,
+                defaultName
+            );
 
             receiver._interactRange = info.range;
             receiver._checkViewAngle = info.maxViewAngle.HasValue;
