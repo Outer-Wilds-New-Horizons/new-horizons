@@ -30,7 +30,7 @@ namespace NewHorizons.Builder.Volumes
             receiver._interactRange = info.range;
             receiver._checkViewAngle = info.maxViewAngle.HasValue;
             receiver._maxViewAngle = info.maxViewAngle ?? 180f;
-            receiver._usableInShip = info.usableInShip;
+            receiver._usableInShip = info.usableInShip ?? false;
 
             return receiver;
         }

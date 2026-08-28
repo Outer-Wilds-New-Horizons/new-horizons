@@ -292,7 +292,7 @@ namespace NewHorizons.Builder.Props
 
             // If a dialogue is on the ship, make sure its usable
             // Assumes these are inside the ship and not outside, not sure if thats an issue
-            interact._usableInShip = planetGO.name == "Ship_Body";
+            interact._usableInShip = info.usableInShip ?? planetGO.name == "Ship_Body";
 
             if (info.radius <= 0)
             {
