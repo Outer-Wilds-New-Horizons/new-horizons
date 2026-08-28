@@ -24,15 +24,15 @@ namespace NewHorizons.Builder.Props
         {
             var xml = File.ReadAllText(Path.Combine(mod.ModHelper.Manifest.ModFolderPath, info.xmlFile));
             var dialogueName = Path.GetFileNameWithoutExtension(info.xmlFile);
-            return Make(go, sector, info, xml, dialogueName);
+            return Make(go, sector, info, mod, xml, dialogueName);
         }
 
         // Create dialogue directly from xml string instead of loading it from a file
-        public static (CharacterDialogueTree, RemoteDialogueTrigger) Make(GameObject go, Sector sector, DialogueInfo info, string xml, string dialogueName)
+        public static (CharacterDialogueTree, RemoteDialogueTrigger) Make(GameObject go, Sector sector, DialogueInfo info, IModBehaviour mod, string xml, string dialogueName)
         {
             if (string.IsNullOrEmpty(info.pathToExistingDialogue))
             {
-                return MakeNewDialogue(go, sector, info, xml, dialogueName);
+                return MakeNewDialogue(go, sector, info, mod, xml, dialogueName);
             }
             else
             {
@@ -40,7 +40,7 @@ namespace NewHorizons.Builder.Props
             }
         }
 
-        private static (CharacterDialogueTree, RemoteDialogueTrigger) MakeNewDialogue(GameObject go, Sector sector, DialogueInfo info, string xml, string dialogueName)
+        private static (CharacterDialogueTree, RemoteDialogueTrigger) MakeNewDialogue(GameObject go, Sector sector, DialogueInfo info, IModBehaviour mod, string xml, string dialogueName)
         { 
             NHLogger.LogVerbose($"[DIALOGUE] Created a new character dialogue [{info.rename}] on [{info.parentPath}]");
 
@@ -52,7 +52,7 @@ namespace NewHorizons.Builder.Props
                 return (null, null);
             }
 
-            var dialogue = MakeConversationZone(go, sector, info, xml, dialogueName);
+            var dialogue = MakeConversationZone(go, sector, info, mod, xml, dialogueName);
 
             MakeAttentionPoints(go, sector, dialogue, info);
             
@@ -275,7 +275,7 @@ namespace NewHorizons.Builder.Props
             return remoteDialogueTrigger;
         }
 
-        private static CharacterDialogueTree MakeConversationZone(GameObject planetGO, Sector sector, DialogueInfo info, string xml, string dialogueName)
+        private static CharacterDialogueTree MakeConversationZone(GameObject planetGO, Sector sector, DialogueInfo info, IModBehaviour mod, string xml, string dialogueName)
         {
             var conversationZone = GeneralPropBuilder.MakeNew("ConversationZone", planetGO, ref sector, info, defaultParentPath: info.pathToAnimController);
 

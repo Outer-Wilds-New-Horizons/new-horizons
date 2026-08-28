@@ -81,6 +81,9 @@ namespace NewHorizons
         [Obsolete("CreateNomaiText(string xml, string textInfo, GameObject planetGO) is deprecated, please use CreateTranslatorText(string xml, string textInfo, GameObject planetGO, IModBehaviour mod) instead")]
         public GameObject CreateNomaiText(string xml, string textInfo, GameObject planetGO) => CreateTranslatorText(xml, textInfo, planetGO, null);
 
+        [Obsolete("CreateDialogueFromXML(string textAssetID, string xml, string dialogueInfo, GameObject planetGO) is deprecated, please use CreateDialogueFromXML(string textAssetID, string xml, string dialogueInfo, GameObject planetGO, IModBehaviour mod) instead")]
+        public (CharacterDialogueTree, RemoteDialogueTrigger) CreateDialogueFromXML(string textAssetID, string xml, string dialogueInfo, GameObject planetGO) => CreateDialogueFromXML(textAssetID, xml, dialogueInfo, planetGO, null);
+
         public void LoadConfigs(IModBehaviour mod)
         {
             Main.Instance.LoadConfigs(mod);
@@ -308,10 +311,10 @@ namespace NewHorizons
             Main.Instance.LoadStarSystemConfig(starSystemConfig, null, mod);
         }
 
-        public (CharacterDialogueTree, RemoteDialogueTrigger) CreateDialogueFromXML(string textAssetID, string xml, string dialogueInfo, GameObject planetGO)
+        public (CharacterDialogueTree, RemoteDialogueTrigger) CreateDialogueFromXML(string textAssetID, string xml, string dialogueInfo, GameObject planetGO, IModBehaviour mod)
         {
             var info = JsonConvert.DeserializeObject<DialogueInfo>(dialogueInfo);
-            return DialogueBuilder.Make(planetGO, null, info, xml, textAssetID);
+            return DialogueBuilder.Make(planetGO, null, info, mod, xml, textAssetID);
         }
 
         public GameObject CreateTranslatorText(string xml, string textInfo, GameObject planetGO, IModBehaviour mod)

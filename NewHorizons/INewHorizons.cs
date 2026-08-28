@@ -21,6 +21,10 @@ namespace NewHorizons
 
         [Obsolete("CreateNomaiText(string xml, string textInfo, GameObject planetGO) is deprecated, please use CreateTranslatorText(string xml, string textInfo, GameObject planetGO, IModBehaviour mod) instead")]
         GameObject CreateNomaiText(string xml, string textInfo, GameObject planetGO);
+
+        [Obsolete("CreateDialogueFromXML(string textAssetID, string xml, string dialogueInfo, GameObject planetGO) is deprecated, please use CreateDialogueFromXML(string textAssetID, string xml, string dialogueInfo, GameObject planetGO, IModBehaviour mod) instead")]
+        (CharacterDialogueTree, RemoteDialogueTrigger) CreateDialogueFromXML(string textAssetID, string xml, string dialogueInfo, GameObject planetGO);
+
         #endregion
 
         /// <summary>
@@ -187,8 +191,9 @@ namespace NewHorizons
         /// <param name="xml">The contents of the dialogue xml file as a string</param>
         /// <param name="dialogueInfo">The json dialogue info as a string. See the documentation/schema for what this can contain.</param>
         /// <param name="planetGO">The root planet rigidbody that this dialogue is attached to. Any paths in the dialogueInfo are relative to this body.</param>
+        /// <param name="mod"></param>
         /// <returns></returns>
-        (CharacterDialogueTree, RemoteDialogueTrigger) CreateDialogueFromXML(string textAssetID, string xml, string dialogueInfo, GameObject planetGO);
+        (CharacterDialogueTree, RemoteDialogueTrigger) CreateDialogueFromXML(string textAssetID, string xml, string dialogueInfo, GameObject planetGO, IModBehaviour mod);
 
         /// <summary>
         /// Allows the creation of Nomai text by directly passing the xml and translatorTextInfo json contents as strings
