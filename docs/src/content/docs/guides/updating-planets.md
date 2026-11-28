@@ -15,6 +15,7 @@ Similar to above, make a config where "Name" is the name of the planet. The name
 - `COMET` (Interloper)
 - `WHITE_HOLE`
 - `WhiteholeStation`
+- `Sun Station`
 - `QUANTUM_MOON`
 - `ORBITAL_PROBE_CANNON`
 - `TIMBER_MOON` (Attlerock)
