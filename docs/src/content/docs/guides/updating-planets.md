@@ -3,7 +3,7 @@ title: Update Existing Planets
 description: A guide for updating base-game planets in New Horizons
 ---
 
-Similar to above, make a config where "Name" is the name of the planet. The name should be able to just match their in-game english names, however if you encounter any issues with that here are the in-code names for planets that are guaranteed to work (case sensitive!):
+Similar to above, make a config where "Name" is the name of the planet. The name should be able to just match their in-game english names, however if you encounter any issues with that here are the in-code names for planets that are guaranteed to work (case sensitive!). :
 
 - `SUN`
 - `CAVE_TWIN` (Ember Twin)
@@ -15,6 +15,7 @@ Similar to above, make a config where "Name" is the name of the planet. The name
 - `COMET` (Interloper)
 - `WHITE_HOLE`
 - `WhiteholeStation`
+- `Sun Station`
 - `QUANTUM_MOON`
 - `ORBITAL_PROBE_CANNON`
 - `TIMBER_MOON` (Attlerock)
@@ -22,6 +23,8 @@ Similar to above, make a config where "Name" is the name of the planet. The name
 - `DREAMWORLD`
 - `MapSatellite`
 - `RINGWORLD` (The Stranger)
+
+You use [Unity Explorer](https://outerwildsmods.com/mods/unityexplorer) to search for the celestial body name. Example: "SunStation_Body", pick only SunStation and make it like this "Sun Station".
 
 Some features will not work if you try to add them to a base planet config. These include:
 
