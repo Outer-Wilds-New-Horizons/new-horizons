@@ -402,7 +402,7 @@ namespace NewHorizons.Components.SizeControllers
 
             var shape = particles.shape;
             shape.shapeType = ParticleSystemShapeType.Sphere;
-            shape.radius = supernovaSize * 0.95f;
+            shape.radius = supernovaSize * 0.1f;
 
             var gradient = new Gradient();
             gradient.SetKeys(
@@ -416,7 +416,6 @@ namespace NewHorizons.Components.SizeControllers
             var particleRenderer = nebulaGO.GetComponent<ParticleSystemRenderer>();
             particleRenderer.sharedMaterial = material;
             particleRenderer.maxParticleSize = 10f;
-            particleRenderer.alignment = ParticleSystemRenderSpace.Velocity;
 
             nebulaGO.SetActive(true);
         }
