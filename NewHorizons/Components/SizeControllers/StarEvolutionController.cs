@@ -67,7 +67,7 @@ namespace NewHorizons.Components.SizeControllers
 
         private static Material _defaultCollapseStartSurfaceMaterial,
             _defaultCollapseEndSurfaceMaterial,
-            _defaultStartSurfaceMaterial, 
+            _defaultStartSurfaceMaterial,
             _defaultEndSurfaceMaterial;
 
         private static Texture _defaultNormalRamp, _defaultCollapseRamp;
@@ -335,7 +335,10 @@ namespace NewHorizons.Components.SizeControllers
                 _nebulaMaterials = new[]
                 {
                     MakeNebulaMaterial("Assets/textures/NebulaParticle1.png"),
-                    MakeNebulaMaterial("Assets/textures/NebulaParticle2.png")
+                    MakeNebulaMaterial("Assets/textures/NebulaParticle2.png"),
+                    MakeNebulaMaterial("Assets/textures/NebulaParticle3.png"),
+                    MakeNebulaMaterial("Assets/textures/NebulaParticle4.png"),
+                    MakeNebulaMaterial("Assets/textures/NebulaParticle5.png")
                 };
             }
 
@@ -388,7 +391,7 @@ namespace NewHorizons.Components.SizeControllers
             main.startSpeed = new ParticleSystem.MinMaxCurve(supernovaSize * 0.002f, supernovaSize * 0.006f);
             main.startSize = new ParticleSystem.MinMaxCurve(supernovaSize * 0.1f, supernovaSize * 0.25f);
             main.startRotation = new ParticleSystem.MinMaxCurve(0f, 2f * Mathf.PI);
-            main.startColor = new Color(1f, 1f, 1f, 0.5f);
+            main.startColor = new Color(1f, 1f, 1f, 0.45f);
             main.maxParticles = 100;
             main.simulationSpace = ParticleSystemSimulationSpace.Local;
             main.scalingMode = ParticleSystemScalingMode.Hierarchy;
@@ -399,7 +402,7 @@ namespace NewHorizons.Components.SizeControllers
 
             var shape = particles.shape;
             shape.shapeType = ParticleSystemShapeType.Sphere;
-            shape.radius = supernovaSize * 0.1f;
+            shape.radius = supernovaSize * 0.95f;
 
             var gradient = new Gradient();
             gradient.SetKeys(
@@ -413,6 +416,7 @@ namespace NewHorizons.Components.SizeControllers
             var particleRenderer = nebulaGO.GetComponent<ParticleSystemRenderer>();
             particleRenderer.sharedMaterial = material;
             particleRenderer.maxParticleSize = 10f;
+            particleRenderer.alignment = ParticleSystemRenderSpace.Velocity;
 
             nebulaGO.SetActive(true);
         }
@@ -588,13 +592,13 @@ namespace NewHorizons.Components.SizeControllers
             supernova?.Deactivate();
             _isSupernova = false;
             atmosphere?.SetActive(true);
-            
+
             if (destructionVolume != null)
             {
                 destructionVolume._deathType = DeathType.Energy;
                 destructionVolume.transform.localScale = Vector3.one;
             }
-            
+
             if (planetDestructionVolume != null)
             {
                 planetDestructionVolume._deathType = DeathType.Energy;
@@ -605,7 +609,7 @@ namespace NewHorizons.Components.SizeControllers
             {
                 heatVolume.transform.localScale = Vector3.one;
             }
-            
+
             gameObject.SetActive(true);
             transform.localScale = Vector3.one;
             _surface._materials[0] = _surfaceMaterial;
