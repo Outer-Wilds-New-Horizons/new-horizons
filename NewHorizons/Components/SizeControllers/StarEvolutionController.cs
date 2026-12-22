@@ -324,10 +324,97 @@ namespace NewHorizons.Components.SizeControllers
             }
         }
 
+        private static Material[] _nebulaMaterials;
+
         public void StartNebula()
         {
             this.enabled = false;
-            print("alr stacikm ima let you cook here");
+
+            if (_nebulaMaterials == null || _nebulaMaterials.Any(x => x == null))
+            {
+                _nebulaMaterials = new[]
+                {
+                    MakeNebulaMaterial("Assets/textures/NebulaParticle1.png"),
+                    MakeNebulaMaterial("Assets/textures/NebulaParticle2.png")
+                };
+            }
+
+            foreach (var material in _nebulaMaterials)
+            {
+                CreateNebulaParticles(material);
+            }
+        }
+
+        private static Material MakeNebulaMaterial(string path)
+        {
+            var source = ImageUtilities.GetTexture(Main.Instance, path);
+
+            // The black background has to become transparent
+            var pixels = source.GetPixels32();
+            for (int i = 0; i < pixels.Length; i++)
+            {
+                var p = pixels[i];
+                var brightness = Mathf.Min(255, Mathf.Max(p.r, Mathf.Max(p.g, p.b)) * 2);
+                pixels[i].a = (byte)(p.a * brightness / 255);
+            }
+
+            var texture = new Texture2D(source.width, source.height, TextureFormat.RGBA32, true);
+            texture.wrapMode = TextureWrapMode.Clamp;
+            texture.SetPixels32(pixels);
+            texture.Apply();
+            texture.DontDestroyOnLoad();
+
+            var material = new Material(Shader.Find("Sprites/Default")).DontDestroyOnLoad();
+            material.mainTexture = texture;
+            return material;
+        }
+
+        private void CreateNebulaParticles(Material material)
+        {
+            var nebulaGO = new GameObject("NebulaParticles");
+            nebulaGO.SetActive(false);
+            // not parented because the star gets scaled to 0
+            nebulaGO.transform.SetParent(transform.parent, false);
+            nebulaGO.transform.position = transform.position;
+            nebulaGO.layer = gameObject.layer;
+
+            var particles = nebulaGO.AddComponent<ParticleSystem>();
+
+            var main = particles.main;
+            main.duration = 60f;
+            main.loop = true;
+            main.playOnAwake = true;
+            main.startLifetime = 60f;
+            main.startSpeed = new ParticleSystem.MinMaxCurve(supernovaSize * 0.002f, supernovaSize * 0.006f);
+            main.startSize = new ParticleSystem.MinMaxCurve(supernovaSize * 0.1f, supernovaSize * 0.25f);
+            main.startRotation = new ParticleSystem.MinMaxCurve(0f, 2f * Mathf.PI);
+            main.startColor = new Color(1f, 1f, 1f, 0.5f);
+            main.maxParticles = 100;
+            main.simulationSpace = ParticleSystemSimulationSpace.Local;
+            main.scalingMode = ParticleSystemScalingMode.Hierarchy;
+
+            var emission = particles.emission;
+            emission.rateOverTime = 0.75f;
+            emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 20) });
+
+            var shape = particles.shape;
+            shape.shapeType = ParticleSystemShapeType.Sphere;
+            shape.radius = supernovaSize * 0.1f;
+
+            var gradient = new Gradient();
+            gradient.SetKeys(
+                new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.15f), new GradientAlphaKey(1f, 0.6f), new GradientAlphaKey(0f, 1f) }
+            );
+            var colorOverLifetime = particles.colorOverLifetime;
+            colorOverLifetime.enabled = true;
+            colorOverLifetime.color = gradient;
+
+            var particleRenderer = nebulaGO.GetComponent<ParticleSystemRenderer>();
+            particleRenderer.sharedMaterial = material;
+            particleRenderer.maxParticleSize = 10f;
+
+            nebulaGO.SetActive(true);
         }
 
         private void UpdateSupernova()
