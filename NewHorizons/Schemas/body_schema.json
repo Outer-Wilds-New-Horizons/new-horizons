@@ -7,7 +7,7 @@
   "properties": {
     "name": {
       "type": "string",
-      "description": "Unique name of your planet. If not specified, the file name (without the extension) is used."
+      "description": "Unique name of your planet. If not specified, the file name (without the extension) is used.\nSet this to the name of an existing planet to update that planet.\nIf you are creating a new planet, its name must be unique within the star system and not match a vanilla planet.\nYou could prefix this with the name of your mod to enure uniqueness,\nand use the `translations/english.json` file to set the planet's English display name."
     },
     "starSystem": {
       "type": "string",
@@ -1027,11 +1027,11 @@
         },
         "activationCondition": {
           "type": "string",
-          "description": "Activates this game object when the dialogue/persistent condition is met"
+          "description": "Activates this game object when the dialogue/persistent condition is met. Will also deactivate the object when the condition is unset."
         },
         "deactivationCondition": {
           "type": "string",
-          "description": "Deactivates this game object when the dialogue/persistent condition is met"
+          "description": "Deactivates this game object when the dialogue/persistent condition is met. Will also activate the object when the condition is unset."
         },
         "scale": {
           "type": "number",
@@ -1683,11 +1683,11 @@
         },
         "activationCondition": {
           "type": "string",
-          "description": "Activates this game object when the dialogue/persistent condition is met"
+          "description": "Activates this game object when the dialogue/persistent condition is met. Will also deactivate the object when the condition is unset."
         },
         "deactivationCondition": {
           "type": "string",
-          "description": "Deactivates this game object when the dialogue/persistent condition is met"
+          "description": "Deactivates this game object when the dialogue/persistent condition is met. Will also activate the object when the condition is unset."
         },
         "scale": {
           "type": "number",
@@ -1803,11 +1803,11 @@
         },
         "activationCondition": {
           "type": "string",
-          "description": "Activates this game object when the dialogue/persistent condition is met"
+          "description": "Activates this game object when the dialogue/persistent condition is met. Will also deactivate the object when the condition is unset."
         },
         "deactivationCondition": {
           "type": "string",
-          "description": "Deactivates this game object when the dialogue/persistent condition is met"
+          "description": "Deactivates this game object when the dialogue/persistent condition is met. Will also activate the object when the condition is unset."
         },
         "scale": {
           "type": "number",
@@ -2494,11 +2494,11 @@
         },
         "activationCondition": {
           "type": "string",
-          "description": "Activates this game object when the dialogue/persistent condition is met"
+          "description": "Activates this game object when the dialogue/persistent condition is met. Will also deactivate the object when the condition is unset."
         },
         "deactivationCondition": {
           "type": "string",
-          "description": "Deactivates this game object when the dialogue/persistent condition is met"
+          "description": "Deactivates this game object when the dialogue/persistent condition is met. Will also activate the object when the condition is unset."
         },
         "scale": {
           "type": "number",
@@ -2972,11 +2972,11 @@
         },
         "activationCondition": {
           "type": "string",
-          "description": "Activates this game object when the dialogue/persistent condition is met"
+          "description": "Activates this game object when the dialogue/persistent condition is met. Will also deactivate the object when the condition is unset."
         },
         "deactivationCondition": {
           "type": "string",
-          "description": "Deactivates this game object when the dialogue/persistent condition is met"
+          "description": "Deactivates this game object when the dialogue/persistent condition is met. Will also activate the object when the condition is unset."
         }
       }
     },
@@ -4385,11 +4385,11 @@
         },
         "activationCondition": {
           "type": "string",
-          "description": "Activates this game object when the dialogue/persistent condition is met"
+          "description": "Activates this game object when the dialogue/persistent condition is met. Will also deactivate the object when the condition is unset."
         },
         "deactivationCondition": {
           "type": "string",
-          "description": "Deactivates this game object when the dialogue/persistent condition is met"
+          "description": "Deactivates this game object when the dialogue/persistent condition is met. Will also activate the object when the condition is unset."
         },
         "scale": {
           "type": "number",
