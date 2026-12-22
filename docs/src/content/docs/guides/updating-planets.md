@@ -8,6 +8,7 @@ Similar to above, make a config where "Name" is the name of the planet. The name
 - `SUN`
 - `CAVE_TWIN` (Ember Twin)
 - `TOWER_TWIN` (Ash Twin)
+- `SandFunnel`
 - `TIMBER_HEARTH`
 - `BRITTLE_HOLLOW`
 - `GIANTS_DEEP`
@@ -15,6 +16,7 @@ Similar to above, make a config where "Name" is the name of the planet. The name
 - `COMET` (Interloper)
 - `WHITE_HOLE`
 - `WhiteholeStation`
+- `Sun Station`
 - `QUANTUM_MOON`
 - `ORBITAL_PROBE_CANNON`
 - `TIMBER_MOON` (Attlerock)
@@ -22,6 +24,8 @@ Similar to above, make a config where "Name" is the name of the planet. The name
 - `DREAMWORLD`
 - `MapSatellite`
 - `RINGWORLD` (The Stranger)
+
+You use [Unity Explorer](https://outerwildsmods.com/mods/unityexplorer) to search for the celestial body name. Example: "SunStation_Body", pick only SunStation and make it like this "Sun Station". Note: this only work for (case sensitive). You can try the real name of them like "Ember Twin" to see if works too.
 
 Some features will not work if you try to add them to a base planet config. These include:
 
