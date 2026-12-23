@@ -86,6 +86,29 @@ namespace NewHorizons.Builder.Body
                 case FunnelType.Sand:
                 default:
                     sfv._fluidType = FluidVolume.Type.SAND;
+
+                    if (module.tint != null)
+                    {
+                        var gos = new GameObject[] { proxyGO, geoGO };
+                        foreach (var go in gos)
+                        {
+                            foreach (var sandMR in go.GetComponentsInChildren<MeshRenderer>(true))
+                            {
+                                var sandMaterials = sandMR.sharedMaterials;
+                                var newSandMaterials = new Material[sandMaterials.Length];
+
+                                for (int i = 0; i < sandMaterials.Length; i++)
+                                {
+                                    var sandMaterial = new Material(sandMaterials[i]);
+                                    sandMaterial.color = module.tint.ToColor();
+                                    newSandMaterials[i] = sandMaterial;
+                                }
+
+                                sandMR.sharedMaterials = newSandMaterials;
+                            }
+                        }
+                    }
+
                     break;
                 case FunnelType.Water:
                     sfv._fluidType = FluidVolume.Type.WATER;

@@ -5,6 +5,7 @@ using NewHorizons.External.Modules.Props;
 using NewHorizons.External.Modules.TranslatorText;
 using NewHorizons.External.SerializableData;
 using NewHorizons.Handlers;
+using NewHorizons.OtherMods.LingeringTranslations;
 using NewHorizons.Utility;
 using NewHorizons.Utility.Files;
 using NewHorizons.Utility.Geometry;
@@ -169,7 +170,7 @@ namespace NewHorizons.Builder.Props.TranslatorText
                         nomaiWallTextObj.SetActive(true);
                         conversationInfoToCorrespondingSpawnedGameObject[info] = nomaiWallTextObj;
                         
-                        return nomaiWallTextObj;
+                        return ProcessTranslatorText(nomaiWallTextObj, info, nhBody);
                     }
                 case NomaiTextType.Scroll:
                     {
@@ -221,7 +222,7 @@ namespace NewHorizons.Builder.Props.TranslatorText
 
                         conversationInfoToCorrespondingSpawnedGameObject[info] = customScroll;
                         
-                        return customScroll;
+                        return ProcessTranslatorText(customScroll, info, nhBody);
                     }
                 case NomaiTextType.Computer:
                     {
@@ -252,7 +253,7 @@ namespace NewHorizons.Builder.Props.TranslatorText
                         computerObject.SetActive(true);
                         conversationInfoToCorrespondingSpawnedGameObject[info] = computerObject;
                         
-                        return computerObject;
+                        return ProcessTranslatorText(computerObject, info, nhBody);
                     }
                 case NomaiTextType.PreCrashComputer:
                     {
@@ -301,7 +302,7 @@ namespace NewHorizons.Builder.Props.TranslatorText
 
                         conversationInfoToCorrespondingSpawnedGameObject[info] = computerObject;
                         
-                        return computerObject;
+                        return ProcessTranslatorText(computerObject, info, nhBody);
                     }
                 case NomaiTextType.CairnBrittleHollow:
                 case NomaiTextType.CairnTimberHearth:
@@ -341,7 +342,7 @@ namespace NewHorizons.Builder.Props.TranslatorText
                         StreamingHandler.SetUpStreaming(cairnObject, sector);
                         conversationInfoToCorrespondingSpawnedGameObject[info] = cairnObject;
 
-                        return cairnObject;
+                        return ProcessTranslatorText(cairnObject, info, nhBody);
                     }
                 case NomaiTextType.PreCrashRecorder:
                 case NomaiTextType.Recorder:
@@ -363,7 +364,7 @@ namespace NewHorizons.Builder.Props.TranslatorText
 
                         recorderObject.transform.Find("InteractSphere").gameObject.GetComponent<SphereShape>().enabled = true;
                         conversationInfoToCorrespondingSpawnedGameObject[info] = recorderObject;
-                        return recorderObject;
+                        return ProcessTranslatorText(recorderObject, info, nhBody);
                     }
                 case NomaiTextType.Trailmarker:
                     {
@@ -388,7 +389,7 @@ namespace NewHorizons.Builder.Props.TranslatorText
                         StreamingHandler.SetUpStreaming(trailmarkerObject, sector);
                         conversationInfoToCorrespondingSpawnedGameObject[info] = trailmarkerObject;
 
-                        return trailmarkerObject;
+                        return ProcessTranslatorText(trailmarkerObject, info, nhBody);
                     }
                 case NomaiTextType.Whiteboard:
                     {
@@ -767,36 +768,59 @@ namespace NewHorizons.Builder.Props.TranslatorText
             return dict;
         }
 
-        private static void AddTranslation(string xmlPath)
+        internal static void AddTranslation(string xml)
         {
             XmlDocument xmlDocument = new XmlDocument();
-            xmlDocument.LoadXml(xmlPath);
+            xmlDocument.LoadXml(xml);
 
             XmlNode xmlNode = xmlDocument.SelectSingleNode("NomaiObject");
             XmlNodeList xmlNodeList = xmlNode.SelectNodes("TextBlock");
 
-            foreach (object obj in xmlNodeList)
+            foreach (XmlNode textBlock in xmlNodeList)
             {
-                XmlNode xmlNode2 = (XmlNode)obj;
-                var text = xmlNode2.SelectSingleNode("Text").InnerText;
+                var text = textBlock.SelectSingleNode("Text").InnerText;
                 TranslationHandler.AddDialogue(text);
             }
         }
 
-        public static void HandleUnityCreatedNomaiText(NomaiText nomaiText)
+        public static void HandleUnityCreatedNomaiText(NomaiText nomaiText, IModBehaviour mod)
         {
-            string xml = OWUtilities.RemoveByteOrderMark(nomaiText._nomaiTextAsset);
-            XmlDocument xmlDocument = new XmlDocument();
-            xmlDocument.LoadXml(xml);
-            XmlNode xmlNode = xmlDocument.SelectSingleNode("NomaiObject");
-            XmlNodeList xmlNodeList = xmlNode.SelectNodes("TextBlock");
+            var asset = nomaiText._nomaiTextAsset;
+            if (asset == null) return;
 
-            foreach (object obj in xmlNodeList)
+            string xml = OWUtilities.RemoveByteOrderMark(asset);
+            AddTranslation(xml);
+
+            string assetName = asset.name;
+            LingeringTranslationsHandler.RegisterTranslationSource(
+                nomaiText,
+                mod,
+                $"unity:{assetName}"
+            );
+        }
+
+        internal static GameObject ProcessTranslatorText(GameObject go, TranslatorTextInfo info, NewHorizonsBody nhBody)
+        {
+            return ProcessTranslatorText(go, info?.xmlFile, nhBody?.Mod);
+        }
+
+        internal static GameObject ProcessTranslatorText(GameObject go, string sourceId, IModBehaviour mod)
+        {
+            if (go == null || mod == null || string.IsNullOrWhiteSpace(sourceId))
             {
-                XmlNode xmlNode2 = (XmlNode)obj;
-                var text = xmlNode2.SelectSingleNode("Text").InnerText;
-                TranslationHandler.AddDialogue(text);
+                return go;
             }
+
+            foreach (var nomaiText in go.GetComponentsInChildren<NomaiText>(true))
+            {
+                LingeringTranslationsHandler.RegisterTranslationSource(
+                    nomaiText,
+                    mod,
+                    sourceId
+                );
+            }
+
+            return go;
         }
     }
 }

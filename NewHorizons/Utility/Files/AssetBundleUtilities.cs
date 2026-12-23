@@ -164,90 +164,86 @@ namespace NewHorizons.Utility.Files
         {
             foreach (var renderer in prefab.GetComponentsInChildren<Renderer>(true))
             {
-                foreach (var material in renderer.sharedMaterials)
-                {
-                    if (material == null) continue;
-
-                    var replacementShader = Shader.Find(material.shader.name);
-                    if (replacementShader == null) continue;
-
-                    // preserve override tag and render queue (for Standard shader)
-                    // keywords and properties are already preserved
-                    if (material.renderQueue != material.shader.renderQueue)
-                    {
-                        var renderType = material.GetTag("RenderType", false);
-                        var renderQueue = material.renderQueue;
-                        material.shader = replacementShader;
-                        material.SetOverrideTag("RenderType", renderType);
-                        material.renderQueue = renderQueue;
-                    }
-                    else
-                    {
-                        material.shader = replacementShader;
-                    }
-                }
+                ReplaceShaders(renderer);
             }
 
-            foreach (var trenderer in prefab.GetComponentsInChildren<TessellatedRenderer>(true))
+            foreach (var tessellatedRenderer in prefab.GetComponentsInChildren<TessellatedRenderer>(true))
             {
-                foreach (var material in trenderer.sharedMaterials)
-                {
-                    if (material == null) continue;
-
-                    var replacementShader = Shader.Find(material.shader.name);
-                    if (replacementShader == null) continue;
-
-                    // preserve override tag and render queue (for Standard shader)
-                    // keywords and properties are already preserved
-                    if (material.renderQueue != material.shader.renderQueue)
-                    {
-                        var renderType = material.GetTag("RenderType", false);
-                        var renderQueue = material.renderQueue;
-                        material.shader = replacementShader;
-                        material.SetOverrideTag("RenderType", renderType);
-                        material.renderQueue = renderQueue;
-                    }
-                    else
-                    {
-                        material.shader = replacementShader;
-                    }
-                }
+                ReplaceShaders(tessellatedRenderer);
             }
 
-            // for dream world underwater fog
             foreach (var ruleset in prefab.GetComponentsInChildren<EffectRuleset>(true))
             {
-                var material = ruleset._material;
-                if (material == null) continue;
-
-                var replacementShader = Shader.Find(material.shader.name);
-                if (replacementShader == null) continue;
-
-                // preserve override tag and render queue (for Standard shader)
-                // keywords and properties are already preserved
-                if (material.renderQueue != material.shader.renderQueue)
-                {
-                    var renderType = material.GetTag("RenderType", false);
-                    var renderQueue = material.renderQueue;
-                    material.shader = replacementShader;
-                    material.SetOverrideTag("RenderType", renderType);
-                    material.renderQueue = renderQueue;
-                }
-                else
-                {
-                    material.shader = replacementShader;
-                }
+                ReplaceShaders(ruleset);
             }
-            // for raft splash
+
             foreach (var fluidDetector in prefab.GetComponentsInChildren<FluidDetector>(true))
             {
-                if (fluidDetector._splashEffects == null) continue;
-                foreach (var splashEffect in fluidDetector._splashEffects)
-                {
-                    if (splashEffect == null) continue;
-                    if (splashEffect.splashPrefab == null) continue;
-                    AssetBundleUtilities.ReplaceShaders(splashEffect.splashPrefab);
-                }
+                ReplaceShaders(fluidDetector);
+            }
+        }
+
+        public static void ReplaceShaders(Renderer renderer)
+        {
+            foreach (var material in renderer.sharedMaterials)
+            {
+                ReplaceShader(material);
+            }
+        }
+
+        public static void ReplaceShaders(TessellatedRenderer renderer)
+        {
+            foreach (var material in renderer.sharedMaterials)
+            {
+                ReplaceShader(material);
+            }
+        }
+
+        public static void ReplaceShaders(EffectRuleset ruleset)
+        {
+            // for dream world underwater fog
+            ReplaceShader(ruleset._material);
+            // and other effects
+            ReplaceShader(ruleset._cloudMaterial);
+            ReplaceShader(ruleset._sandMaterial);
+        }
+
+        public static void ReplaceShaders(FluidDetector fluidDetector)
+        {
+            if (fluidDetector._splashEffects == null) return;
+
+            // for raft splash
+            foreach (var splashEffect in fluidDetector._splashEffects)
+            { 
+                if (splashEffect == null) continue;
+                if (splashEffect.splashPrefab == null) continue;
+
+                ReplaceShaders(splashEffect.splashPrefab);
+            } 
+        }
+
+        public static void ReplaceShader(Material material)
+        {
+            if (material == null) return;
+
+            var replacementShader = Shader.Find(material.shader.name);
+            if (replacementShader == null)
+                return;
+
+            // preserve override tag and render queue (for Standard shader)
+            // keywords and properties are already preserved
+            if (material.renderQueue != material.shader.renderQueue)
+            {
+                var renderType = material.GetTag("RenderType", false);
+                var renderQueue = material.renderQueue;
+
+                material.shader = replacementShader;
+                material.SetOverrideTag("RenderType", renderType);
+                material.renderQueue = renderQueue;
+            }
+            else
+            {
+                material.shader = replacementShader;
             }
         }
     }

@@ -18,6 +18,13 @@ namespace NewHorizons
 
         [Obsolete("SpawnObject(GameObject planet, Sector sector, string propToCopyPath, Vector3 position, Vector3 eulerAngles, float scale, bool alignRadial) is deprecated, please use SpawnObject(IModBehaviour mod, GameObject planet, Sector sector, string propToCopyPath, Vector3 position, Vector3 eulerAngles, float scale, bool alignRadial) instead")]
         GameObject SpawnObject(GameObject planet, Sector sector, string propToCopyPath, Vector3 position, Vector3 eulerAngles, float scale, bool alignWithNormal);
+
+        [Obsolete("CreateNomaiText(string xml, string textInfo, GameObject planetGO) is deprecated, please use CreateTranslatorText(string xml, string textInfo, GameObject planetGO, IModBehaviour mod) instead")]
+        GameObject CreateNomaiText(string xml, string textInfo, GameObject planetGO);
+
+        [Obsolete("CreateDialogueFromXML(string textAssetID, string xml, string dialogueInfo, GameObject planetGO) is deprecated, please use CreateDialogueFromXML(string textAssetID, string xml, string dialogueInfo, GameObject planetGO, IModBehaviour mod) instead")]
+        (CharacterDialogueTree, RemoteDialogueTrigger) CreateDialogueFromXML(string textAssetID, string xml, string dialogueInfo, GameObject planetGO);
+
         #endregion
 
         /// <summary>
@@ -184,8 +191,9 @@ namespace NewHorizons
         /// <param name="xml">The contents of the dialogue xml file as a string</param>
         /// <param name="dialogueInfo">The json dialogue info as a string. See the documentation/schema for what this can contain.</param>
         /// <param name="planetGO">The root planet rigidbody that this dialogue is attached to. Any paths in the dialogueInfo are relative to this body.</param>
+        /// <param name="mod"></param>
         /// <returns></returns>
-        (CharacterDialogueTree, RemoteDialogueTrigger) CreateDialogueFromXML(string textAssetID, string xml, string dialogueInfo, GameObject planetGO);
+        (CharacterDialogueTree, RemoteDialogueTrigger) CreateDialogueFromXML(string textAssetID, string xml, string dialogueInfo, GameObject planetGO, IModBehaviour mod);
 
         /// <summary>
         /// Allows the creation of Nomai text by directly passing the xml and translatorTextInfo json contents as strings
@@ -193,8 +201,9 @@ namespace NewHorizons
         /// <param name="xml">The contents of the translator text file as a string</param>
         /// <param name="textInfo">The json translator text info as a string. See the documentation/schema for what this can contain.</param>
         /// <param name="planetGO">The root planet rigidbody that this text is attached to. Any paths in the translatorTextInfo are relative to this body.</param>
+        /// <param name="mod"></param>
         /// <returns></returns>
-        GameObject CreateNomaiText(string xml, string textInfo, GameObject planetGO);
+        GameObject CreateTranslatorText(string xml, string textInfo, GameObject planetGO, IModBehaviour mod);
 
         /// <summary>
         /// Directly add ship logs from XML. Call this method right before ShipLogManager awake.
@@ -305,5 +314,21 @@ namespace NewHorizons
         /// </summary>
         /// <returns>The found GameObject or null if it doesn't exist</returns>
         GameObject SearchUtilitiesFind(string path);
+
+        /// <summary>
+        /// Wraps the AssetBundleUtilities.ReplaceShaders method, for use without needing to reference the DLL.
+        /// Replaces shaders on materials used by the given prefab, including Renderers, TessellatedRenderers,
+        /// EffectRulesets, and FluidDetector splash prefabs.
+        /// </summary>
+        /// <param name="prefab">The root GameObject whose materials should have their shaders replaced.</param>
+        void AssetBundleUtilitiesReplaceShaders(GameObject prefab);
+
+        /// <summary>
+        /// Wraps the AssetBundleUtilities.ReplaceShaders method, for use without needing to reference the DLL.
+        /// Replaces the shader on the given material with the matching shader loaded by the game while preserving
+        /// its render queue and RenderType override when necessary.
+        /// </summary>
+        /// <param name="material">The material whose shader should be replaced.</param>
+        void AssetBundleUtilitiesReplaceShaders(Material material);
     }
 }

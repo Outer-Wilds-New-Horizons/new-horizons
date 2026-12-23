@@ -1,14 +1,11 @@
+using NewHorizons.External.Modules.Volumes.VolumeInfos;
 using Newtonsoft.Json;
 
 namespace NewHorizons.External.Modules.Props.Dialogue
 {
     [JsonObject]
-    public class RemoteTriggerInfo : GeneralPointPropInfo
+    public class RemoteTriggerInfo : VolumeInfo
     {
-        /// <summary>
-        /// The radius of the remote trigger volume.
-        /// </summary>
-        public float radius;
         /// <summary>
         /// This condition must be met for the remote trigger volume to trigger.
         /// </summary>

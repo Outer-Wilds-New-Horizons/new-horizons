@@ -1,7 +1,7 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 
-namespace NewHorizons.Components
+namespace NewHorizons.Components.Shapes
 {
     public class RingShape : Shape
     {
