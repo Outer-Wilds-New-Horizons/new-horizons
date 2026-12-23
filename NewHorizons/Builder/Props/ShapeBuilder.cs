@@ -1,4 +1,4 @@
-using NewHorizons.Components;
+using NewHorizons.Components.Shapes;
 using NewHorizons.External.Modules.Props;
 using System;
 using System.Collections.Generic;
@@ -115,6 +115,7 @@ namespace NewHorizons.Builder.Props
                 case ShapeType.Cylinder:
                     var cylinderShape = go.AddComponent<CylinderShape>();
                     cylinderShape._radius = info.radius;
+                    cylinderShape._direction = (int)info.direction;
                     cylinderShape._height = info.height;
                     cylinderShape._center = info.offset ?? Vector3.zero;
                     cylinderShape._pointChecksOnly = true;

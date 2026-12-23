@@ -11,9 +11,14 @@ namespace NewHorizons.Components.Volumes
         public DeathType? deathType;
         public IModBehaviour mod;
 
+        public bool IsEnabled()
+        {
+            return enabled && (string.IsNullOrEmpty(gameOver.condition) || DialogueConditionManager.SharedInstance.GetConditionState(gameOver.condition));
+        }
+
         public override void OnTriggerVolumeEntry(GameObject hitObj)
         {
-            if (hitObj.CompareTag("PlayerDetector") && enabled && (string.IsNullOrEmpty(gameOver.condition) || DialogueConditionManager.SharedInstance.GetConditionState(gameOver.condition)))
+            if (hitObj.CompareTag("PlayerDetector") && IsEnabled())
             {
                 NHGameOverManager.Instance.StartGameOverSequence(gameOver, deathType, mod);
             }

@@ -1,4 +1,5 @@
 using NewHorizons.Components;
+using NewHorizons.Components.Shapes;
 using NewHorizons.Components.SizeControllers;
 using NewHorizons.Components.Volumes;
 using NewHorizons.External.Modules;

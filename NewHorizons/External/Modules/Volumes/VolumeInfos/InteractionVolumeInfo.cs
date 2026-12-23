@@ -20,7 +20,7 @@ namespace NewHorizons.External.Modules.Volumes.VolumeInfos
         /// <summary>
         /// Whether the volume can be interacted with while in the ship.
         /// </summary>
-        public bool usableInShip;
+        public bool? usableInShip;
     }
 
     [JsonObject]

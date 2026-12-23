@@ -17,6 +17,7 @@ using NewHorizons.External.SerializableData;
 using NewHorizons.Handlers;
 using NewHorizons.OtherMods;
 using NewHorizons.OtherMods.AchievementsPlus;
+using NewHorizons.OtherMods.LingeringTranslations;
 using NewHorizons.OtherMods.MenuFramework;
 using NewHorizons.OtherMods.OWRichPresence;
 using NewHorizons.OtherMods.VoiceActing;
@@ -352,6 +353,7 @@ namespace NewHorizons
             RichPresenceHandler.Init();
             OnStarSystemLoaded.AddListener(RichPresenceHandler.OnStarSystemLoaded);
             OnChangeStarSystem.AddListener(RichPresenceHandler.OnChangeStarSystem);
+            LingeringTranslationsHandler.Init();
 
             LoadAddonManifest("Assets/addon-manifest.json", this);
         }

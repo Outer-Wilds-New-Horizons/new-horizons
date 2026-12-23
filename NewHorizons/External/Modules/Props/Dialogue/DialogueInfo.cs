@@ -1,3 +1,4 @@
+using NewHorizons.External.Modules.Volumes.VolumeInfos;
 using NewHorizons.External.SerializableData;
 using Newtonsoft.Json;
 using System;
@@ -6,7 +7,7 @@ using System.ComponentModel;
 namespace NewHorizons.External.Modules.Props.Dialogue
 {
     [JsonObject]
-    public class DialogueInfo : GeneralPointPropInfo
+    public class DialogueInfo : BaseInteractionVolumeInfo
     {
         /// <summary>
         /// Prevents the dialogue from being created after a specific persistent condition is set. Useful for remote dialogue
@@ -41,17 +42,6 @@ namespace NewHorizons.External.Modules.Props.Dialogue
         public string pathToExistingDialogue;
 
         /// <summary>
-        /// Radius of the spherical collision volume where you get the "talk to" prompt when looking at. If you use a
-        /// remoteTrigger, you can set this to 0 to make the dialogue only trigger remotely.
-        /// </summary>
-        public float radius = 1f;
-
-        /// <summary>
-        /// Distance from radius the prompt appears
-        /// </summary>
-        [DefaultValue(2f)] public float range = 2f;
-
-        /// <summary>
         /// The point that the camera looks at when dialogue advances.
         /// </summary>
         public AttentionPointInfo attentionPoint;
@@ -63,6 +53,7 @@ namespace NewHorizons.External.Modules.Props.Dialogue
 
         /// <summary>
         /// Allows you to trigger dialogue from a distance when you walk into an area.
+        /// You can set the dialogue's radius to 0 to make it only trigger remotely.
         /// </summary>
         public RemoteTriggerInfo remoteTrigger;
 

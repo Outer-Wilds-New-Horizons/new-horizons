@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace NewHorizons.OtherMods.OWRichPresence
 {
-    public class RichPresenceHandler
+    public static class RichPresenceHandler
     {
         public static bool Enabled { get; private set; }
 

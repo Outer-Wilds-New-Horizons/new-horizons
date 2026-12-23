@@ -172,12 +172,7 @@ namespace NewHorizons.Components.Ship
             }
         }
 
-        private void TeleportToShip()
-        {
-            var playerSpawner = FindObjectOfType<PlayerSpawner>();
-            NHLogger.LogVerbose("Debug warping into ship");
-            playerSpawner.DebugWarp(playerSpawner.GetSpawnPoint(SpawnLocation.Ship));
-        }
+        private void TeleportToShip() => PlayerSpawnHandler.DebugWarpIntoShip();
 
         public void FinishWarpIn()
         {

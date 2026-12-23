@@ -87,7 +87,7 @@ namespace NewHorizons.Builder.ShipLog
 
         private static void MakeObservable(GameObject go, GameObject planetGO, Sector sector, RevealVolumeInfo info, IModBehaviour mod)
         {
-            if (info.shape != null && info.shape?.useShape == false)
+            if (info.shape != null && info.shape?.useShape == true)
             {
                 NHLogger.LogError($"Observe reveal volumes only support colliders. Affects planet [{planetGO.name}]. Set useShape to false.");
             }

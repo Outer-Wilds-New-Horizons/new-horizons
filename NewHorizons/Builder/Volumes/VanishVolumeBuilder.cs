@@ -8,7 +8,7 @@ namespace NewHorizons.Builder.Volumes
     {
         public static TVolume Make<TVolume>(GameObject planetGO, Sector sector, VanishVolumeInfo info) where TVolume : VanishVolume
         {
-            if (info.shape != null && info.shape?.useShape == false)
+            if (info.shape != null && info.shape?.useShape == true)
             {
                 NHLogger.LogError($"Destruction/VanishVolumes only support colliders. Affects planet [{planetGO.name}]. Set useShape to false.");
             }

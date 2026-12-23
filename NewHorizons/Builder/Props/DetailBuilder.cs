@@ -184,12 +184,12 @@ namespace NewHorizons.Builder.Props
                         // If they're adding dialogue we have to manually register the xml text
                         if (isFromAssetBundle && component is CharacterDialogueTree dialogue)
                         {
-                            DialogueBuilder.HandleUnityCreatedDialogue(dialogue);
+                            DialogueBuilder.HandleUnityCreatedDialogue(dialogue, mod);
                         }
                         // Same for translator text
                         if (isFromAssetBundle && component is NomaiText nomaiText)
                         {
-                            TranslatorTextBuilder.HandleUnityCreatedNomaiText(nomaiText);
+                            TranslatorTextBuilder.HandleUnityCreatedNomaiText(nomaiText, mod);
                         }
 
                         // copied details need their lanterns fixed
