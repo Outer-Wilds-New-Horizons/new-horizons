@@ -1396,6 +1396,48 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "range": {
+          "type": "number",
+          "description": "The range at which the volume can be interacted with.",
+          "format": "float",
+          "default": 2.0
+        },
+        "maxViewAngle": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "description": "The max view angle (in degrees) the player can see the volume with to interact with it. This will effectively be a cone extending from the volume's center forwards (along the Z axis) based on the volume's rotation.\nIf not specified, no view angle restriction will be applied.",
+          "format": "float"
+        },
+        "usableInShip": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether the volume can be interacted with while in the ship."
+        },
+        "radius": {
+          "type": "number",
+          "description": "The radius of this volume, if a shape is not specified.",
+          "format": "float",
+          "default": 1.0
+        },
+        "shape": {
+          "description": "The shape of this volume. Defaults to a sphere with a radius of `radius` if not specified.",
+          "$ref": "#/definitions/ShapeInfo"
+        },
+        "rotation": {
+          "description": "Rotation of the object",
+          "$ref": "#/definitions/MVector3"
+        },
+        "alignRadial": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Do we try to automatically align this object to stand upright relative to the body's center? Stacks with rotation.\nDefaults to true for geysers, tornados, and volcanoes, and false for everything else."
+        },
         "position": {
           "description": "Position of the object",
           "$ref": "#/definitions/MVector3"
@@ -1433,17 +1475,6 @@
           "type": "string",
           "description": "If this dialogue is adding to existing character dialogue, put a path to the game object with the dialogue on it here"
         },
-        "radius": {
-          "type": "number",
-          "description": "Radius of the spherical collision volume where you get the \"talk to\" prompt when looking at. If you use a\nremoteTrigger, you can set this to 0 to make the dialogue only trigger remotely.",
-          "format": "float"
-        },
-        "range": {
-          "type": "number",
-          "description": "Distance from radius the prompt appears",
-          "format": "float",
-          "default": 2.0
-        },
         "attentionPoint": {
           "description": "The point that the camera looks at when dialogue advances.",
           "$ref": "#/definitions/AttentionPointInfo"
@@ -1456,7 +1487,7 @@
           }
         },
         "remoteTrigger": {
-          "description": "Allows you to trigger dialogue from a distance when you walk into an area.",
+          "description": "Allows you to trigger dialogue from a distance when you walk into an area.\nYou can set the dialogue's radius to 0 to make it only trigger remotely.",
           "$ref": "#/definitions/RemoteTriggerInfo"
         },
         "xmlFile": {
@@ -1469,6 +1500,101 @@
           "$ref": "#/definitions/FlashlightToggle"
         }
       }
+    },
+    "ShapeInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "description": "The type of shape or collider to add. Sphere, box, and capsule colliders are more performant and support collision. Defaults to sphere.",
+          "$ref": "#/definitions/ShapeType"
+        },
+        "radius": {
+          "type": "number",
+          "description": "The radius of the shape or collider. Defaults to 1 meter. Only used by spheres, capsules, cylinders, hemispheres, hemicapsules, and rings.",
+          "format": "float"
+        },
+        "height": {
+          "type": "number",
+          "description": "The height of the shape or collider. Defaults to 1 meter. Only used by capsules, cylinders, cones, hemicapsules, and rings.",
+          "format": "float"
+        },
+        "direction": {
+          "description": "The axis that the shape or collider is aligned with. Defaults to the Y axis (up). The flat bottom of the shape will be pointing towards the negative axis. Only used by capsules, cones, hemispheres, and hemicapsules.",
+          "$ref": "#/definitions/ColliderAxis"
+        },
+        "innerRadius": {
+          "type": "number",
+          "description": "The inner radius of the shape. Defaults to 0 meters. Only used by cones and rings.",
+          "format": "float"
+        },
+        "outerRadius": {
+          "type": "number",
+          "description": "The outer radius of the shape. Defaults to 0.5 meters. Only used by cones and rings.",
+          "format": "float"
+        },
+        "cap": {
+          "type": "boolean",
+          "description": "Whether the shape has an end cap. Defaults to true. Only used by hemispheres and hemicapsules."
+        },
+        "size": {
+          "description": "The size of the shape or collider. Defaults to (1,1,1). Only used by boxes.",
+          "$ref": "#/definitions/MVector3"
+        },
+        "offset": {
+          "description": "The offset of the shape or collider from the object's origin. Defaults to (0,0,0). Supported by all collider and shape types.",
+          "$ref": "#/definitions/MVector3"
+        },
+        "hasCollision": {
+          "type": "boolean",
+          "description": "Whether the collider should have collision enabled. If false, the collider will be a trigger. Defaults to false. Only supported for spheres, boxes, and capsules."
+        },
+        "useShape": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Setting this to false will force it to use a collider, and setting to true will force it to use a shape.\nShapes do not support collision and are less performant, but support a wider set of shapes and are required by some components. \nIf left empty it will defaults to using a shape, unless hasCollision is true in which case it defaults to using a collider."
+        }
+      }
+    },
+    "ShapeType": {
+      "type": "string",
+      "description": "",
+      "x-enumNames": [
+        "Sphere",
+        "Box",
+        "Capsule",
+        "Cylinder",
+        "Cone",
+        "Hemisphere",
+        "Hemicapsule",
+        "Ring"
+      ],
+      "enum": [
+        "sphere",
+        "box",
+        "capsule",
+        "cylinder",
+        "cone",
+        "hemisphere",
+        "hemicapsule",
+        "ring"
+      ]
+    },
+    "ColliderAxis": {
+      "type": "string",
+      "description": "",
+      "x-enumNames": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "enum": [
+        "x",
+        "y",
+        "z"
+      ]
     },
     "AttentionPointInfo": {
       "type": "object",
@@ -1549,6 +1675,27 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "radius": {
+          "type": "number",
+          "description": "The radius of this volume, if a shape is not specified.",
+          "format": "float",
+          "default": 1.0
+        },
+        "shape": {
+          "description": "The shape of this volume. Defaults to a sphere with a radius of `radius` if not specified.",
+          "$ref": "#/definitions/ShapeInfo"
+        },
+        "rotation": {
+          "description": "Rotation of the object",
+          "$ref": "#/definitions/MVector3"
+        },
+        "alignRadial": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Do we try to automatically align this object to stand upright relative to the body's center? Stacks with rotation.\nDefaults to true for geysers, tornados, and volcanoes, and false for everything else."
+        },
         "position": {
           "description": "Position of the object",
           "$ref": "#/definitions/MVector3"
@@ -1568,11 +1715,6 @@
         "rename": {
           "type": "string",
           "description": "An optional rename of this object"
-        },
-        "radius": {
-          "type": "number",
-          "description": "The radius of the remote trigger volume.",
-          "format": "float"
         },
         "prereqCondition": {
           "type": "string",
@@ -6256,101 +6398,6 @@
         }
       }
     },
-    "ShapeInfo": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "type": {
-          "description": "The type of shape or collider to add. Sphere, box, and capsule colliders are more performant and support collision. Defaults to sphere.",
-          "$ref": "#/definitions/ShapeType"
-        },
-        "radius": {
-          "type": "number",
-          "description": "The radius of the shape or collider. Defaults to 1 meter. Only used by spheres, capsules, cylinders, hemispheres, hemicapsules, and rings.",
-          "format": "float"
-        },
-        "height": {
-          "type": "number",
-          "description": "The height of the shape or collider. Defaults to 1 meter. Only used by capsules, cylinders, cones, hemicapsules, and rings.",
-          "format": "float"
-        },
-        "direction": {
-          "description": "The axis that the shape or collider is aligned with. Defaults to the Y axis (up). The flat bottom of the shape will be pointing towards the negative axis. Only used by capsules, cones, hemispheres, and hemicapsules.",
-          "$ref": "#/definitions/ColliderAxis"
-        },
-        "innerRadius": {
-          "type": "number",
-          "description": "The inner radius of the shape. Defaults to 0 meters. Only used by cones and rings.",
-          "format": "float"
-        },
-        "outerRadius": {
-          "type": "number",
-          "description": "The outer radius of the shape. Defaults to 0.5 meters. Only used by cones and rings.",
-          "format": "float"
-        },
-        "cap": {
-          "type": "boolean",
-          "description": "Whether the shape has an end cap. Defaults to true. Only used by hemispheres and hemicapsules."
-        },
-        "size": {
-          "description": "The size of the shape or collider. Defaults to (1,1,1). Only used by boxes.",
-          "$ref": "#/definitions/MVector3"
-        },
-        "offset": {
-          "description": "The offset of the shape or collider from the object's origin. Defaults to (0,0,0). Supported by all collider and shape types.",
-          "$ref": "#/definitions/MVector3"
-        },
-        "hasCollision": {
-          "type": "boolean",
-          "description": "Whether the collider should have collision enabled. If false, the collider will be a trigger. Defaults to false. Only supported for spheres, boxes, and capsules."
-        },
-        "useShape": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Setting this to false will force it to use a collider, and setting to true will force it to use a shape.\nShapes do not support collision and are less performant, but support a wider set of shapes and are required by some components. \nIf left empty it will defaults to using a shape, unless hasCollision is true in which case it defaults to using a collider."
-        }
-      }
-    },
-    "ShapeType": {
-      "type": "string",
-      "description": "",
-      "x-enumNames": [
-        "Sphere",
-        "Box",
-        "Capsule",
-        "Cylinder",
-        "Cone",
-        "Hemisphere",
-        "Hemicapsule",
-        "Ring"
-      ],
-      "enum": [
-        "sphere",
-        "box",
-        "capsule",
-        "cylinder",
-        "cone",
-        "hemisphere",
-        "hemicapsule",
-        "ring"
-      ]
-    },
-    "ColliderAxis": {
-      "type": "string",
-      "description": "",
-      "x-enumNames": [
-        "X",
-        "Y",
-        "Z"
-      ],
-      "enum": [
-        "x",
-        "y",
-        "z"
-      ]
-    },
     "NHClipSelectionType": {
       "type": "string",
       "description": "",
@@ -7296,7 +7343,10 @@
           "format": "float"
         },
         "usableInShip": {
-          "type": "boolean",
+          "type": [
+            "boolean",
+            "null"
+          ],
           "description": "Whether the volume can be interacted with while in the ship."
         },
         "radius": {
@@ -7389,7 +7439,10 @@
           "format": "float"
         },
         "usableInShip": {
-          "type": "boolean",
+          "type": [
+            "boolean",
+            "null"
+          ],
           "description": "Whether the volume can be interacted with while in the ship."
         },
         "radius": {
